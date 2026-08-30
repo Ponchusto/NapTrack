@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NapTrack - Alarma de Ubicación</title>
+  
+  <!-- PWA & Mobile Meta Tags -->
+  <meta name="theme-color" content="#121212" />
+  <meta name="description" content="NapTrack - Alarma de destino inteligente basada en geovallas y ubicación en tiempo real." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NapTrack" />
+
+  <!-- Icons & Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Panel lateral -->
+  <aside id="sidebar">
+    <div class="brand-header">
+      <h1><span>😴</span> NapTrack</h1>
+      <p class="tagline">Alarma de destino inteligente</p>
+    </div>
+
+    <!-- Buscador de direcciones -->
+    <section class="panel-section">
+      <label for="search-input">Buscar dirección</label>
+      <div class="search-container">
+        <div class="search-row">
+          <input id="search-input" type="text" placeholder="Ej: Times Square, NY" autocomplete="off" />
+          <button id="search-btn" title="Buscar">🔍</button>
+        </div>
+        <ul id="suggestions-list" class="suggestions-list hidden"></ul>
+      </div>
+      <p class="hint">…o haz clic en el mapa para fijar el destino.</p>
+    </section>
+
+    <!-- Destino -->
+    <section class="panel-section">
+      <label>Destino seleccionado</label>
+      <p id="dest-info" class="dest-info">Sin destino</p>
+    </section>
+
+    <!-- Radio -->
+    <section class="panel-section">
+      <label for="radius-select">Radio de alarma</label>
+      <select id="radius-select">
+        <option value="100">100 m</option>
+        <option value="200" selected>200 m</option>
+        <option value="500">500 m</option>
+        <option value="1000">1 000 m</option>
+        <option value="2000">2 000 m</option>
+        <option value="5000">5 000 m</option>
+      </select>
+    </section>
+
+    <!-- Tono de Alarma -->
+    <section class="panel-section">
+      <label for="sound-select">Tono de despertar</label>
+      <div class="sound-row">
+        <select id="sound-select">
+          <option value="chime" selected>🎵 Chime Melódico</option>
+          <option value="pulse">🌊 Pulso Progresivo</option>
+          <option value="zen">🔔 Campana Zen</option>
+        </select>
+        <button id="preview-sound-btn" class="btn-preview-sound" type="button" title="Probar sonido durante 3 segundos">
+          ▶ Probar
+        </button>
+      </div>
+    </section>
+
+    <!-- Distancia / Progreso -->
+    <section class="panel-section" id="distance-section" style="display:none">
+      <label>Distancia al destino</label>
+      <p id="distance-text" class="distance-text">—</p>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar" style="width:0%"></div>
+      </div>
+      <p id="progress-label" class="progress-label">0 %</p>
+    </section>
+
+    <!-- Botón -->
+    <button id="activate-btn" class="btn-activate" disabled>Activar Alarma</button>
+    <button id="deactivate-btn" class="btn-deactivate" style="display:none">Detener Alarma</button>
+
+    <!-- Estado -->
+    <p id="status" class="status">Selecciona un destino para comenzar.</p>
+  </aside>
+
+  <!-- Mapa -->
+  <div id="map"></div>
+
+  <!-- Alerta visual fullscreen -->
+  <div id="alarm-overlay" class="alarm-overlay hidden">
+    <div class="alarm-content">
+      <span class="alarm-icon">🚨</span>
+      <h2>¡HAS LLEGADO!</h2>
+      <p>Estás dentro del radio de alarma.</p>
+      <button id="dismiss-btn" class="btn-dismiss">Silenciar y Cerrar</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

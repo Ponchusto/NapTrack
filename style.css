@@ -1,0 +1,466 @@
+/* ── Reset & base ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --sidebar-w: 340px;
+  --accent: #3b82f6;
+  --accent-dark: #1d4ed8;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --bg-dark: #0f172a;
+  --bg-panel: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --radius: 10px;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text);
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  height: 100%;
+  background: var(--bg-panel);
+  padding: 24px 20px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, .4);
+}
+
+#sidebar h1 {
+  font-size: 1.45rem;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-header .tagline {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+#map {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* ── Panel sections ─────────────────────────────────────── */
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.panel-section label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-row {
+  display: flex;
+  gap: 6px;
+}
+
+.search-row input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  background: var(--bg-dark);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-row input:focus {
+  border-color: var(--accent);
+}
+
+.search-row button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-row button:hover {
+  background: var(--accent-dark);
+}
+
+/* ── Desplegable de Sugerencias (Autocompletado) ──────────── */
+.suggestions-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: rgba(30, 41, 59, 0.98);
+  backdrop-filter: blur(8px);
+  border: 1px solid #475569;
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  list-style: none;
+  z-index: 1100;
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  animation: fade-in-down 0.15s ease-out;
+}
+
+.suggestions-list.hidden {
+  display: none;
+}
+
+.suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.15s ease;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+  background: #334155;
+}
+
+.suggestion-icon {
+  font-size: 1.1rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.suggestion-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.suggestion-main {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion-sub {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.suggestion-status {
+  padding: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sound-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.sound-row select {
+  flex: 1;
+}
+
+.btn-preview-sound {
+  padding: 8px 12px;
+  border: 1px solid #475569;
+  border-radius: var(--radius);
+  background: #334155;
+  color: #f1f5f9;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-preview-sound:hover {
+  background: #475569;
+  border-color: #64748b;
+}
+
+.btn-preview-sound.playing {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #fff;
+  animation: pulse-preview 1s infinite alternate;
+}
+
+@keyframes pulse-preview {
+  from { opacity: 0.85; }
+  to { opacity: 1; }
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.dest-info {
+  font-size: 0.92rem;
+  color: var(--text);
+  word-break: break-word;
+}
+
+select {
+  padding: 8px 12px;
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  background: var(--bg-dark);
+  color: var(--text);
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ── Distance / progress ────────────────────────────────── */
+.distance-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.progress-bar-container {
+  height: 12px;
+  background: #334155;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ── Buttons ────────────────────────────────────────────── */
+.btn-activate {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+  margin-top: auto;
+}
+
+.btn-activate:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-activate:not(:disabled):hover {
+  background: var(--accent-dark);
+}
+
+.btn-deactivate {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--danger);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: auto;
+}
+
+.btn-deactivate:hover {
+  background: #dc2626;
+}
+
+.status {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── Alarm overlay ──────────────────────────────────────── */
+.alarm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.85);
+  backdrop-filter: blur(6px);
+  animation: pulse-bg 0.6s ease-in-out infinite alternate;
+}
+
+.alarm-overlay.hidden {
+  display: none;
+}
+
+.alarm-content {
+  text-align: center;
+  color: #fff;
+}
+
+.alarm-icon {
+  font-size: 5rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: shake 0.3s ease-in-out infinite alternate;
+}
+
+.alarm-content h2 {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.alarm-content p {
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+  opacity: 0.9;
+}
+
+.btn-dismiss {
+  padding: 14px 36px;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  background: transparent;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-dismiss:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes pulse-bg {
+  from {
+    background: rgba(239, 68, 68, 0.80);
+  }
+  to {
+    background: rgba(185, 28, 28, 0.92);
+  }
+}
+
+@keyframes shake {
+  from {
+    transform: translateX(-6px) rotate(-5deg);
+  }
+  to {
+    transform: translateX(6px) rotate(5deg);
+  }
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 700px) {
+  :root {
+    --sidebar-w: 100%;
+  }
+
+  #sidebar {
+    position: relative;
+    height: auto;
+    max-height: 45vh;
+    width: 100%;
+  }
+
+  #map {
+    position: relative;
+    left: 0;
+    height: 55vh;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+}
